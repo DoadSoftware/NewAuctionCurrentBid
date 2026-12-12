@@ -444,7 +444,23 @@ public class IndexController
 					}
 					break;
 				default:
-					session_current_bid.getCurrentPlayers().setSoldForPoints(session_current_bid.getCurrentPlayers().getSoldForPoints() + 20000);
+					int bid = session_current_bid.getCurrentPlayers().getSoldForPoints();
+					
+					if (bid < 10_000_000) {
+						session_current_bid.getCurrentPlayers()
+					    .setSoldForPoints(bid + 500_000);
+					} 
+					else if ( bid < 20_000_000) {
+						session_current_bid.getCurrentPlayers()
+					    .setSoldForPoints(bid + 1_000_000);
+
+					}else if(bid < 30_000_000) {
+						session_current_bid.getCurrentPlayers()
+					    .setSoldForPoints(bid + 2_000_000);
+
+					}
+					
+					//session_current_bid.getCurrentPlayers().setSoldForPoints(session_current_bid.getCurrentPlayers().getSoldForPoints() + 20000);
 					break;
 				}
 				break;
@@ -579,7 +595,28 @@ public class IndexController
 						
 					}break;
 				default:
-					session_current_bid.getCurrentPlayers().setSoldForPoints(session_current_bid.getCurrentPlayers().getSoldForPoints() - 20000);
+                    int bid = session_current_bid.getCurrentPlayers().getSoldForPoints();
+					
+					if (bid <= 10_000_000) {
+						session_current_bid.getCurrentPlayers()
+					    .setSoldForPoints(bid - 500_000);
+						
+					}else if (bid >10_000_000 &&  bid <= 20_000_000) {
+						session_current_bid.getCurrentPlayers()
+					    .setSoldForPoints(bid - 1_000_000);
+
+					}else if(bid >20_000_000 &&  bid <= 30_000_000) {
+						session_current_bid.getCurrentPlayers()
+					    .setSoldForPoints(bid - 2_000_000);
+
+						
+					}else {
+						session_current_bid.getCurrentPlayers()
+					    .setSoldForPoints(bid - 2_000_000);
+					}
+					
+					
+					//session_current_bid.getCurrentPlayers().setSoldForPoints(session_current_bid.getCurrentPlayers().getSoldForPoints() - 20000);
 					break;
 				}
 				
