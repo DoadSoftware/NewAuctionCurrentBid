@@ -139,6 +139,7 @@
         <div class="form-group">
           <label for="selected_broadcaster">Select Broadcaster</label>
           <select id="selected_broadcaster" name="selected_broadcaster" onchange="processUserSelection(this)">
+           <option value="DOAD">IPL</option>
           <option value="AFG_DRAFT">AFG DRAFT</option>
            <option value="ILT20">ILT20</option>
           <option value="VCL">VCL</option>
@@ -147,7 +148,6 @@
            <option value="PWL">PWL</option>
             <option value="KCL">KCL</option>
             <option value="ISPL">ISPL</option>
-            <option value="DOAD">DOAD</option>
             <option value="MUMBAI_T20">MUMBAI T20</option>
           </select>
         </div>

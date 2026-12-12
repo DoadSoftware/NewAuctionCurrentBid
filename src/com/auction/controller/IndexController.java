@@ -454,7 +454,7 @@ public class IndexController
 						session_current_bid.getCurrentPlayers()
 					    .setSoldForPoints(bid + 1_000_000);
 
-					}else if(bid < 30_000_000) {
+					}else {
 						session_current_bid.getCurrentPlayers()
 					    .setSoldForPoints(bid + 2_000_000);
 
