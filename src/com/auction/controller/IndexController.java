@@ -449,15 +449,22 @@ public class IndexController
 					if (bid < 10_000_000) {
 						session_current_bid.getCurrentPlayers()
 					    .setSoldForPoints(bid + 500_000);
-					} 
-					else if ( bid < 20_000_000) {
+						
+					}else if (bid >= 10_000_000 && bid < 20_000_000) {
 						session_current_bid.getCurrentPlayers()
 					    .setSoldForPoints(bid + 1_000_000);
+
+					}else if (bid >= 20_000_000 && bid < 30_000_000) {
+						session_current_bid.getCurrentPlayers()
+					    .setSoldForPoints(bid + 2_000_000);
+
+					}else if (bid >= 100_000_000) {   // 10 Cr and above
+						session_current_bid.getCurrentPlayers()
+					    .setSoldForPoints(bid + 2_500_000);
 
 					}else {
 						session_current_bid.getCurrentPlayers()
 					    .setSoldForPoints(bid + 2_000_000);
-
 					}
 					
 					//session_current_bid.getCurrentPlayers().setSoldForPoints(session_current_bid.getCurrentPlayers().getSoldForPoints() + 20000);
@@ -610,6 +617,10 @@ public class IndexController
 					    .setSoldForPoints(bid - 2_000_000);
 
 						
+					}else if(bid > 100_000_000) {   // new condition: above 10 Cr
+						session_current_bid.getCurrentPlayers()
+					    .setSoldForPoints(bid - 2_500_000);
+
 					}else {
 						session_current_bid.getCurrentPlayers()
 					    .setSoldForPoints(bid - 2_000_000);
@@ -646,13 +657,6 @@ public class IndexController
 
 		case AuctionUtil.REFRESH_PLAYER:
 			
-			//bid of the same player before refreshing
-			Auction oldBid = null;
-			File oldBidFile = new File(AuctionUtil.AUCTION_DIRECTORY + AuctionUtil.CURRENT_BID_JSON);
-			if(oldBidFile.exists() && oldBidFile.length() > 0) {
-				oldBid = new ObjectMapper().readValue(oldBidFile, Auction.class);
-			}
-			
 			if(new File(AuctionUtil.AUCTION_DIRECTORY + AuctionUtil.AUCTION_JSON).exists()) {
 				//Logger file
 				session_auction = new ObjectMapper().readValue(new File(AuctionUtil.AUCTION_DIRECTORY + 
@@ -666,30 +670,9 @@ public class IndexController
 				new ObjectMapper().writeValue(new File(AuctionUtil.AUCTION_DIRECTORY + AuctionUtil.CURRENT_BID_JSON), 
 						session_current_bid);
 			}
-			
-			if(oldBid != null && oldBid.getCurrentPlayers() != null 
-					&& session_current_bid.getCurrentPlayers() != null) {
-				var old = oldBid.getCurrentPlayers();
-				var current = session_current_bid.getCurrentPlayers();
-				
-				// Same player, same status and not sold: restore the running bid
-				if(old.getPlayerId() == current.getPlayerId()
-						&& old.getSoldOrUnsold().equalsIgnoreCase(current.getSoldOrUnsold())
-						&& !"SOLD".equalsIgnoreCase(current.getSoldOrUnsold())) {
-					current.setSoldForPoints(old.getSoldForPoints());
-					new ObjectMapper().writeValue(oldBidFile, session_current_bid);
-				}
-			}
 			return objectMapper.writeValueAsString(session_current_bid);
 			
 		case AuctionUtil.LOAD_MATCH: 
-			
-			//savedBid in the file
-			Auction savedBid = null;
-			File bidFile = new File(AuctionUtil.AUCTION_DIRECTORY + AuctionUtil.CURRENT_BID_JSON);
-			if(bidFile.exists() && bidFile.length() > 0) {
-				savedBid = new ObjectMapper().readValue(bidFile, Auction.class);
-			}
 			
 			if(new File(AuctionUtil.AUCTION_DIRECTORY + AuctionUtil.AUCTION_JSON).exists()) {
 				//Logger file
@@ -733,21 +716,6 @@ public class IndexController
 				
 				new ObjectMapper().writeValue(new File(AuctionUtil.AUCTION_DIRECTORY + AuctionUtil.CURRENT_BID_JSON), 
 						session_current_bid);
-			}
-			
-			//Puts the last bid back
-			if(savedBid != null && savedBid.getCurrentPlayers() != null 
-					&& session_current_bid.getCurrentPlayers() != null) {
-				var saved = savedBid.getCurrentPlayers();
-				var latest = session_current_bid.getCurrentPlayers();
-				
-				// Same player, same status and not sold: restore the running bid
-				if(saved.getPlayerId() == latest.getPlayerId()
-						&& saved.getSoldOrUnsold().equalsIgnoreCase(latest.getSoldOrUnsold())
-						&& !"SOLD".equalsIgnoreCase(latest.getSoldOrUnsold())) {
-					latest.setSoldForPoints(saved.getSoldForPoints());
-					new ObjectMapper().writeValue(bidFile, session_current_bid);
-				}
 			}
 			return objectMapper.writeValueAsString(session_current_bid);
 		default:
